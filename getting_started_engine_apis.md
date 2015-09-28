@@ -14,3 +14,5 @@ The following example shows how to retrieve the LoginAPI, then use it to log in 
 When the application has finished processing, log out to delete the session:
 
     loginAPI.logout(session);
+
+This is the 6.5.x version of this page, which is different as the master version, as this doc is versioned as any other file in Git (Github).

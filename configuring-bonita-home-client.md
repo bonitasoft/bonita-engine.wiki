@@ -35,3 +35,32 @@ The Bonita BPM bundles are delivered with a bonita-client.properties file config
     #java.naming.provider.url = jnp://localhost:1099
     #org.bonitasoft.engine.ejb.naming.reference=serverAPI
 The client applicaton classpath must include any jar files referenced in the bonita-client.properties file.
+
+## EJB3 connection and JBoss 7
+For an EJB3 connection to work with JBoss 7, there are some additional configuration steps.
+
+In the JBoss administration console, create a user account to be used for remote connections.
+
+**Add a properties file**, `jboss-ejb-client.properties`, to the client classpath. This file is in the $JBOSS_HOME/bin/client folder. It contains information needed to make the remote connection, including the username and password of the user you created in the JBoss console, as shown below:
+
+    endpoint.name=client-endpoint
+    remote.connectionprovider.create.options.org.xnio.Options.SSL_ENABLED=false
+    remote.connections=default
+
+    remote.connection.default.host=myhostname
+    remote.connection.default.port = 4447
+    remote.connection.default.connect.options.org.xnio.Options.SASL_POLICY_NOANONYMOUS=false
+    remote.connection.default.username 
+    remote.connection.default.password
+Add the following Maven dependency:
+
+    <dependency>
+        <groupId>org.jboss.as</groupId>
+        <artifactId>jboss-as-ejb-client-bom</artifactId>
+        <version>7.1.1.Final</version>
+        <type>pom</type>
+    </dependency>  
+**Update the JBoss configuration file**, `standalone.xml`:
+
+* In the interfaces section, modify the IP address so that the Bonita BPM Engine is visible to the network.
+* Specify that port 4447 comes from the remoting socket-binding.

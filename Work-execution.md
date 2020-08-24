@@ -1,19 +1,13 @@
-_draft_
+# Execution of works
 
-
-# Locking
-
-Each work needs to lock resources to be executed.
-It is unable to lock the given resource, it's execution is rejected and the work is put at the end of the queue
-
-# Retry mechanism
+## Retry mechanism
 
 When a work fails but we identify that the issue that caused the work to fail is a temporary issue, we:
 * put it at the end of the queue
 * set a date before which the work should not be retried
 * increment the `retryCount` of the `WorkDescriptor`
 
-# Audit
+## Audit
 
 
 A special logger can help identify potential issue of work execution:

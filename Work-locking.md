@@ -14,9 +14,9 @@ Most of the execution could happen outside of applicative locks but we need them
 Locks are on **parent process instance** level. 
 
 It means that:
-* 2 work that executes something on the same process instance can't be executed at the same time
-* 2 work that executes something on differents process instances can be executed simultaneously
-* 2 work that executes something on differents process instances, that are parts of the same root process instance, can be executed simultaneously
+* 2 work that executes something on the same process instance **can't** be executed at the same time
+* 2 work that executes something on differents process instances **can** be executed simultaneously
+* 2 work that executes something on differents process instances, that are parts of the same root process instance, **can** be executed simultaneously
 
 In case of execution on the cluster, the lock span on the whole cluster.
 

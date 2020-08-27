@@ -20,3 +20,12 @@ BonitaThreadPoolExecutor is responsible for executing the work.
 * Then the wrapped **TxBonitaWork** is executed, which wraps the wrapped work into a JTA transaction
 * Then the ExecuteFlowNodeWork is executed
 
+ExecuteFlowNodeWork verifies the flownode is in the required state and has not changed in the meantime.  
+If the state of the flownode has changed, a SWorkPreconditionException is thrown.  
+Otherwise, FlowNodeExecutorImpl calls execute() which calls stepForward() (as if the flownode is executed though the API), as described below.
+
+## FlowNode execution
+
+
+
+

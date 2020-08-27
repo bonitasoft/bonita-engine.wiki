@@ -1,6 +1,13 @@
 # How a flownode is executed
 
-## ExecuteFlowNodeWork
+A flownode execution can come:
+* from an API call
+* from a specific Work
+
+When flownode execution come from a work, the specific part is described just below.  
+Then the logic of the [execution itself](#flownode-execution) is the same as for the API call.
+
+## Work-specific logic when executing a flownode
 
 When a flownode needs to be executed by the Bonita Engine, a Work (execution unit) is generated and executed in background.
 Works are wrapped into other works and add specific bahaviours.
@@ -25,6 +32,9 @@ If the state of the flownode has changed, a SWorkPreconditionException is thrown
 Otherwise, FlowNodeExecutorImpl calls execute() which calls stepForward() (as if the flownode is executed though the API), as described below.
 
 ## FlowNode execution
+This flow is common for a work executing the flownode, or for an API call.
+
+
 
 
 

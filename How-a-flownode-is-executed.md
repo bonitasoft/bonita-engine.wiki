@@ -34,8 +34,14 @@ Otherwise, FlowNodeExecutorImpl calls execute() which calls stepForward() (as if
 ## FlowNode execution
 This flow is common for a work executing the flownode, or for an API call.
 
+We position in the process classloader.
+Executes the current state, and returns the next state, if the execution of the state is finished (otherwise, like when executing connectors, the state remains the same).
+We update the state of the flownode with the next state (if applicable) that should be executed (some states should not be executed. ❓  Why?).
 
 
 
+
+
+⚠️ InterruptedFlowNodeState could be removed, as it seems not used
 
 

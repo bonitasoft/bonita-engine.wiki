@@ -2,10 +2,9 @@
 
 A flownode execution can come:
 * from an API call
-* from a specific Work
+* from a specific work triggered by the Engine internally)
 
-When flownode execution come from a work, the specific part is described just below.  
-Then the logic of the [execution itself](#flownode-execution) is the same as for the API call.
+When the call comes from the API (generally a human task executed from the Bonita Portal), some verificaitons are done, contract data are checked and stored in database, then a work is triggered to execute the flownode. Then the rest is similar to the work execution below.  
 
 ## Work-specific logic when executing a flownode
 
@@ -32,11 +31,11 @@ If the state of the flownode has changed, a SWorkPreconditionException is thrown
 Otherwise, FlowNodeExecutorImpl calls execute() which calls stepForward() (as if the flownode is executed though the API), as described below.
 
 ## FlowNode execution
-This flow is common for a work executing the flownode, or for an API call.
 
-We position in the process classloader.
-Executes the current state, and returns the next state, if the execution of the state is finished (otherwise, like when executing connectors, the state remains the same).
-We update the state of the flownode with the next state (if applicable) that should be executed (some states should not be executed. ❓  Why?).
+* We position the thread classloader in the process classloader.
+* We execute the current state, and return the next state
+* If the execution of the state is finished (unlike when executing connectors, where the state remains the same), we update the state of the flownode with the next state that should be executed (some states should not be executed. ❓  Why?).
+* Then, if the next state requires to be executed as well, we register a work to go on (execute next flownode state if state is not stable, or notify child finished if state is terminal).
 
 
 

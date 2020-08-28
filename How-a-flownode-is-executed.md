@@ -20,7 +20,7 @@ BonitaThreadPoolExecutor is responsible for executing the work.
 
 * So the top-level work (of type **InSessionBonitaWork**) sets the tenantId and then calls work() on its wrapped lower-level work, which is of type **ProcessInstanceContextWork**.
 * **ProcessInstanceContextWork** fills in some context information and then calls work() on its wrapped lower-level work, which is of type **LockProcessInstanceWork**.
-* **LockProcessInstanceWork** tries to obtain an exclusive lock on the containing process instance corresponding to the flownode to execute:
+* **LockProcessInstanceWork** [[tries to obtain an exclusive lock|Work-locking]] on the containing process instance corresponding to the flownode to execute:
   * If it cannot get the lock within 20ms (by default), a LockTimeoutException is thrown so that the work is placed at the end of the work queue, for later execution
   * In any case, if the lock has been obtained, it is released after the execution (in a `finally` block)
 * Then the wrapped **TxBonitaWork** is executed, which wraps the wrapped work into a JTA transaction

@@ -34,10 +34,10 @@ Otherwise, FlowNodeExecutorImpl calls execute() which calls stepForward() (as if
 
 * We position the thread classloader in the process classloader.
 * We execute the current state, and return the next state
-* If the execution of the state is finished (unlike when executing connectors, where the state remains the same), we update the state of the flownode with the next state that should be executed (some states should not be executed. ❓  Why?).
+* If the execution of the state is finished (unlike when executing connectors, where the state remains the same), we update the state of the flownode with the next state that should be executed (some states should not be executed. ❓  Why?). (*)
 * Then, if the next state requires to be executed as well, we register a work to go on (execute next flownode state if state is not stable, or notify child finished if state is terminal).
 
-
+(*) to determine the next state, we execute the `shouldBeExecuted()` code of each state (defined by the state transitions) until one returns true. This code may executed things, not only return a boolean. If it returns true, we stop and update the state of the flownode with that one.
 
 
 

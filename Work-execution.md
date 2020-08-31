@@ -14,7 +14,7 @@ It is itself wrapped into a **InSessionBonitaWork**, to set the tenant context (
 
 The **ThreadPoolExecutor** is responsible for executing works. It calls the _work()_ method on the parent Work. The parent will then call  _work()_ on the wrapped work who will call _work()_ on its wrapped work and so on.
 
-## Example : flownode execution
+### Example : flownode execution
 
 The BonitaThreadPoolExecutor is responsible for executing the work. The basic call flow is explained below:
 
@@ -26,7 +26,18 @@ The BonitaThreadPoolExecutor is responsible for executing the work. The basic ca
 * Then the wrapped **TxBonitaWork** is executed, which wraps the wrapped work into a JTA transaction
 * Then the ExecuteFlowNodeWork logic is executed.
 
-## Retry mechanism
+## Error management 
+
+There are 3 types of errors:
+* No lock could be acquired.
+* An exception of temporary nature occurred (Timeout, OptimisticLockException, database connection issues...).
+* All the other type of exceptions.
+
+If the lock could not be acquired a specific set of action occurs. [[see here|Work-locking]].
+If an exception of temporary nature occurred, the work would be retried (see below).
+Other exceptions are handled by the method _handleFailure()_ . On a flownode it sets its state to "failed".
+
+### Retry mechanism
 
 When a work fails, there is a mechanism in place to retry it. If we identify that the issue that caused the work to fail is a temporary issue, we:
 * put it at the end of the queue

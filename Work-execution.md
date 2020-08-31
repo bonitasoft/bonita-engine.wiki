@@ -1,14 +1,39 @@
 # Execution of works
 
+## Definition
+
+A work is an execution unit. It is java runnable object executed in a thread pool. It's the most basic component of the Bonita Engine, and is central to the execution of processes.
+
+Works are typically wrapped one into another to add specific behaviors.
+An **ExecuteFlowNodeWork** contains the flownode execution logic. 
+It is wrapped in a **TxBonitaWork**, to ensure everything is executing inside a transaction. 
+It is itself wrapped into a **LockProcessInstanceWork**, to allow to lock any concurrent access to the same process instance.  
+It is itself wrapped into a **InSessionBonitaWork**, to set the tenant context (tenantId).
+
+## Basic call flow
+
+The **ThreadPoolExecutor** is responsible for executing works. It calls the _work()_ method on the parent Work. The parent will then call  _work()_ on the wrapped work who will call _work()_ on its wrapped work and so on.
+
+## Example : flownode execution
+
+The BonitaThreadPoolExecutor is responsible for executing the work. The basic call flow is explained below:
+
+* The top-level work (of type **InSessionBonitaWork**) sets the tenantId and then calls the work() method on its wrapped lower-level work, which is of type **ProcessInstanceContextWork**.
+* **ProcessInstanceContextWork** fills in some context information and then calls work() on its wrapped lower-level work, which is of type **LockProcessInstanceWork**.
+* **LockProcessInstanceWork** [[tries to obtain an exclusive lock|Work-locking]] on the containing process instance corresponding to the flownode to execute:
+* If it cannot get the lock within 20ms (by default), a LockTimeoutException is thrown so that the work is placed at the end of the work queue, for later execution
+* In any case, if the lock has been obtained, it is released after the execution (in a `finally` block)
+* Then the wrapped **TxBonitaWork** is executed, which wraps the wrapped work into a JTA transaction
+* Then the ExecuteFlowNodeWork logic is executed.
+
 ## Retry mechanism
 
-When a work fails but we identify that the issue that caused the work to fail is a temporary issue, we:
+When a work fails, there is a mechanism in place to retry it. If we identify that the issue that caused the work to fail is a temporary issue, we:
 * put it at the end of the queue
 * set a date before which the work should not be retried
 * increment the `retryCount` of the `WorkDescriptor`
 
-## Audit
-
+## Auditing
 
 A special logger can help identify potential issue of work execution:
 
@@ -21,7 +46,6 @@ In that case the warning tells us the work was taken for execution but not compl
 We can see here:
 * `executionCount` is the counter of every time was taken for execution.
 * `retryCount` is the counter of each time the work failed because of a retryable exception.
-
 
 
 

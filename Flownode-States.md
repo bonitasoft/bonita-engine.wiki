@@ -39,7 +39,9 @@ When executing the state of a flownode, a return code indicates if the execution
 
 If the state is finished, the State Machine determines the next state:  
 Each flownode type has an ordered list of states.  
-We take the next state in the list, and ask the state to determine whether we should execute the state or not.
+We take the next state in the list, and ask the state to determine whether we should execute the state or not.  
+If so, the next state is executed, in another background task.  
+If not, the next state is "skipped" and the second next state is checked the same way, until a state determines it should be executed.
 
 
 ## Example
@@ -69,3 +71,4 @@ In
 * State executing boolean is badly defined, should be different states.
 * Unstable/stable states is a problematic definition as the decision to transition from state to state should not come from a flag on the state.
 * It seems weird to have a method determining whether a state should be executed or not. A state machine should not hold that much logic.
+* `shouldExecuteState()` should not update anything in database, and only return true / false.

@@ -49,14 +49,14 @@ A UserTask is...
 
 ## Abort/Cancel procedure
 
-Aborting is the action of changing the flow of transitions from the normal flow to the **aborting** sequence of states. It is triggered the Bonita Engine itself.  
+Aborting is the action of changing the flow of transitions from the normal flow to the **aborting** sequence of states. It is triggered by the Bonita Engine itself.  
 Cancelling is the same notion, but triggered by a human interaction. The flow is the **cancelling** sequence of states.
 
 Aborting / cancelling a flownode is only setting its flag **stateCategory** to ABORTING / CANCELLING + registering works to execute the flownodes.
 
 ### Aborting a flownode
 
-When the execution of a flownode sees that the state category of the flownode is **not the same** as the state category of the state (determined by the State Machine), then the current is **not** executed (to the contrary of a normal case).
+When the execution of a flownode sees that the state category of the flownode is **not the same** as the state category of the state (determined by the State Machine), then the current state is **not** executed (to the contrary of a normal case).
 
 Then the next state is the first state of the aborting flow sequence for that type of flownode.  
 Then the state is executed in a background task, as usual, and then follows the aborting flow sequence of states, until it reaches the last state in that sequence.
@@ -64,6 +64,7 @@ Then the state is executed in a background task, as usual, and then follows the 
 ### Cancelling a flownode
 
 Cancelling a flownode is exactly the same as cancelling a flownode, but the flow sequence of states is the **cancelling** sequence.
+
 
 ## Special States
 

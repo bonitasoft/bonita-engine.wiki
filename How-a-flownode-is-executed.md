@@ -21,14 +21,7 @@ Flownode execution happens in a work. The page [[Work execution|Work-execution]]
 
 * It verifies the flownode is in the required state and has not changed since the start of the execution. If it has, a SWorkPreconditionException is thrown. 
 * The thread classloader is set to be the process classloader.
-* It executes the current state.
-
-
-
-
-
-
-
+* It executes the current state, running the `execute()` code of the State implementation. Eg. ExecutingCallActivityStateImpl.java
 * If the execution of the state is finished (unlike when executing connectors, where the state remains the same), the state of the flownode is updated with the next state that should be executed. (*)
 * Then, if the next state requires to be executed as well, we register a work to go on (execute next flownode state if state is not stable, or notify child finished if state is terminal).
 

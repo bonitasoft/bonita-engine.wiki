@@ -29,9 +29,7 @@ Flownode execution happens in a work. The page [[Work execution|Work-execution]]
 
 
 
-* If the execution of the state is finished (unlike when executing connectors, where the state remains the same), the state of the flownode is updated with the next state that should be executed (some states should not be executed. ❓  Why?). (*)
+* If the execution of the state is finished (unlike when executing connectors, where the state remains the same), the state of the flownode is updated with the next state that should be executed. (*)
 * Then, if the next state requires to be executed as well, we register a work to go on (execute next flownode state if state is not stable, or notify child finished if state is terminal).
 
 (*) to determine the next state, we execute the `shouldBeExecuted()` code of each state (defined by the state transitions) until one returns true. This code may executed things, not only return a boolean. If it returns true, we stop and update the state of the flownode with that one.
-
-⚠️ InterruptedFlowNodeState could be removed, as it seems not used

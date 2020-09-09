@@ -21,6 +21,7 @@ Throw events can be thrown by either an end event (BPMN norm) or a connector (Bo
 There is no throw event created in database. Instead, we look for the associated waiting event and trigger it.
 
 When an error event is thrown, a flag will be set on the process instance specifying what flownode threw the error. It will interrupt all the children flownodes, except the flownode that triggerered the error event.
+Once all children have been aborted, we search in the process definition which catch flownode will catch the error event. We look, in that order: boundary events then event sub-processes. Then we restart from parent call activity, recursively.
 
 ## Message Trigger
 ### Catch events

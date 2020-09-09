@@ -13,10 +13,15 @@ Can be started only with a **start event** having a trigger. We handle the trigg
 ## Error Trigger 
 ### Catch events
 There are two cases where we have catch error: 
-* boundary event
-* event subprocess ( having start error event) 
+* boundary events
+* event subprocesses ( having start error event).
 We handle these cases by creating a **SWaitingErrorEvent**  in the database. 
 ### Throw events
+Throw events can be thrown by either an end event (BPMN norm) or a connector (Bonita specific). It will abort the current process.
+There is no throw event created in database. Instead, we look for the associated waiting event and trigger it.
+
+When an error event is thrown, a flag will be set on the process instance specifying what flownode threw the error. It will interrupt all the children flownodes, except the flownode that triggerered the error event.
+
 ## Message Trigger
 ### Catch events
 ### Throw events

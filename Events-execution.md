@@ -7,12 +7,15 @@ Two events category:
 ## General execution mechanism 
 When an event is executed, we call the **EventHandlerStrategy** associated with the trigger. 
 
+### Event subprocess
+Can be started only with a **start event** having a trigger. We handle the trigger event associated with the **event subprocess** when the parent process is started.
+
 ## Error Trigger 
 ### Catch events
 There are two cases where we have catch error: 
 * boundary event
-* event sub process ( having start error event) 
-We handle these cases by creating a **SWaitingErrorEvent**  in the database.
+* event subprocess ( having start error event) 
+We handle these cases by creating a **SWaitingErrorEvent**  in the database. 
 ### Throw events
 ## Message Trigger
 ### Catch events

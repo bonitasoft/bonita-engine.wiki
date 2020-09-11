@@ -16,15 +16,16 @@ There are two cases where we have catch error:
 * boundary events
 * event subprocesses ( having start error event).
 We handle these cases by creating a **SWaitingErrorEvent**  in the database. 
+
 ### Throw events
 Throw events can be thrown by either an end event (BPMN norm) or a connector (Bonita specific). It will abort the current process.
 There is no throw event created in database. Instead, we look for the associated waiting event and trigger it.
 
 When an error event is thrown, a flag will be set on the process instance specifying what flownode threw the error. It will interrupt all the children flownodes, except the flownode that triggerered the error event.
 
-Once all children have been aborted, we search in the process definition which catch flownode will catch the error event. We look, in that order: boundary events then event sub-processes. Then we restart from parent call activity, recursively. We then call the triggerCatchEvent() with the SWaitingErrorEvent we just found.
+Once all children have been aborted, we search in the process definition which catch flownode will catch the error event. We search in the following order: boundary events, then event sub-processes. Then, if not found, we go up to the parent call activity, recursively. We then call the triggerCatchEvent() with the SWaitingErrorEvent we just found.
 
-In case of an error event on a connector, we call the same method handlePostThrowEvent(), but fill in the not normally available fields with fake values.
+In case of an error event on a connector, we call the same method handlePostThrowEvent(), but we fill in the not normally available fields with fake values **(which values? Example please...)**.
 
 ## Message Trigger
 ### Catch events
@@ -40,7 +41,6 @@ In case of an error event on a connector, we call the same method handlePostThro
 
 
 ## Events Type
-###
 
 # Remarks
 

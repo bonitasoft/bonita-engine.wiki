@@ -25,7 +25,7 @@ When an error event is thrown, a flag will be set on the process instance specif
 
 Once all children have been aborted, we search in the process definition which catch flownode will catch the error event. We search in the following order: boundary events, then event sub-processes. Then, if not found, we go up to the parent call activity, recursively. We then call the triggerCatchEvent() with the SWaitingErrorEvent we just found.
 
-In case of an error event on a connector, we call the same method handlePostThrowEvent(), but we fill in the not normally available fields with fake values **(which values? Example please...)**.
+In case of an error event on a connector, we call the same method handlePostThrowEvent(), but we fill in the not normally available fields with fake values.
 
 ## Message Trigger
 ### Catch events
@@ -46,3 +46,4 @@ In case of an error event on a connector, we call the same method handlePostThro
 
 * Error events, signals, messages etc. all go through the same code. It's suboptimal as they don't have much in common in their execution.
 * SWaitingErrorEvent (in db) seems redundant as to trigger it we already search in the process definition which elements catch the error.
+* Creating fake values to call handlePostThrowEvent() in case of an error event on a connector does not look clean code... 

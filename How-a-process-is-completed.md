@@ -12,4 +12,11 @@ There are three steps to the standard completion procedure:
 * handleProcessCompletion: we set the state of the process to what it needs to be (standard flow is to set is to **Completed**) and execute **ON_FINISH** process connectors.
 * We call notifyChildFinished() to notify a potential callActivity that the process finished.
 
-## Aborting/Cancelling the process
+## Cancelling the process
+
+Processes can be cancelled by using the API. All the flownodes and the process are put in the **CANCELLING** state, and works are registered to execute them all. The process is then put into the **CANCELLED** state without any other actions.
+
+## Aborting the process
+
+* If an error event has been fired by the current process, we trigger the _end error events_, and the process is put into state **ABORTING**.
+* When the process is in state aborting, the behavior is similar to that of the state **CANCELLING**. Processes are directly put in the state **ABORTING** if they are not aborted by error events.

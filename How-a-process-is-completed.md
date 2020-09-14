@@ -10,7 +10,9 @@ Process completion can be started by:
 There are three steps to the standard completion procedure:
 * unregisterEventSubProcess: we remove the waiting events associated with the subprocesses of the current process
 * handleProcessCompletion: we set the state of the process to what it needs to be (standard flow is to set is to **Completed**) and execute **ON_FINISH** process connectors.
-* We call notifyChildFinished() to notify a potential callActivity that the process finished.
+* We call childReachedState() to notify a potential callActivity that the process finished. If a callActivity started the process, childReachedState() will :
+   * decrement the tokens of the callActivity.
+   * register a work to execute the callActivity if the process that finished was the last of the callActivity processes.
 
 ## Cancelling the process
 

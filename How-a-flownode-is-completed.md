@@ -21,3 +21,8 @@ When a child finishes, the childFinished() method is called. It :
 
 
 ### Flow Node is directly contained in a process instance
+
+This is the nominal case. The childFinished() method (of the processExecutor) is called:
+* The method executeValidOutgoingTransitionsAndUpdateTokens() is called on the process defintion.
+* If it returns false, nothing more is done and the method returns. Potentially, works have been registered to execute the next flownodes.
+* If it returns true, the flownode that finished was the last flownode of the process, and we terminate the process.

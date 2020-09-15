@@ -2,7 +2,7 @@
 
 ## What starts the procedure
 
-Process completion can be started by:
+Process completion happens when:
 * the last flownode of the process terminates (either normally or if a flownode is aborted/cancelled).
 * the process is aborted/cancelled
 
